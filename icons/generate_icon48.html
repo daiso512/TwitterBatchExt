@@ -1,0 +1,29 @@
+
+<!DOCTYPE html>
+<html>
+<body>
+<canvas id="c" width="48" height="48"></canvas>
+<script>
+const c = document.getElementById('c');
+const ctx = c.getContext('2d');
+const gradient = ctx.createLinearGradient(0, 0, 48, 48);
+gradient.addColorStop(0, '#1d9bf0');
+gradient.addColorStop(1, '#0c7abf');
+ctx.fillStyle = gradient;
+ctx.fillRect(0, 0, 48, 48);
+ctx.strokeStyle = 'white';
+ctx.lineWidth = 6;
+ctx.lineCap = 'round';
+const m = 12;
+ctx.beginPath();
+ctx.moveTo(m, m);
+ctx.lineTo(36, 36);
+ctx.stroke();
+ctx.beginPath();
+ctx.moveTo(36, m);
+ctx.lineTo(m, 36);
+ctx.stroke();
+console.log(c.toDataURL());
+</script>
+</body>
+</html>

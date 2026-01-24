@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head><title>Generate Icons</title></head>
+<body>
+<canvas id="canvas16" width="16" height="16"></canvas>
+<canvas id="canvas48" width="48" height="48"></canvas>
+<canvas id="canvas128" width="128" height="128"></canvas>
+<script>
+function drawIcon(canvas, size) {
+    const ctx = canvas.getContext('2d');
+    
+    // Background gradient
+    const gradient = ctx.createLinearGradient(0, 0, size, size);
+    gradient.addColorStop(0, '#1d9bf0');
+    gradient.addColorStop(1, '#0c7abf');
+    ctx.fillStyle = gradient;
+    ctx.fillRect(0, 0, size, size);
+    
+    // White "X" symbol
+    ctx.strokeStyle = 'white';
+    ctx.lineWidth = size / 8;
+    ctx.lineCap = 'round';
+    
+    const margin = size * 0.25;
+    ctx.beginPath();
+    ctx.moveTo(margin, margin);
+    ctx.lineTo(size - margin, size - margin);
+    ctx.stroke();
+    
+    ctx.beginPath();
+    ctx.moveTo(size - margin, margin);
+    ctx.lineTo(margin, size - margin);
+    ctx.stroke();
+}
+
+drawIcon(document.getElementById('canvas16'), 16);
+drawIcon(document.getElementById('canvas48'), 48);
+drawIcon(document.getElementById('canvas128'), 128);
+
+// Instructions
+document.body.innerHTML += '<h3>图标生成说明:</h3><p>1. 右键点击每个画布<br>2. 选择"图片另存为"<br>3. 分别保存为 icon16.png, icon48.png, icon128.png<br>4. 保存到 TwitterBatchExt/icons/ 目录</p>';
+</script>
+</body>
+</html>

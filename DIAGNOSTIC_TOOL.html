@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>扩展错误诊断工具</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            max-width: 1000px;
+            margin: 20px auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .container {
+            background: white;
+            border-radius: 8px;
+            padding: 30px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #d32f2f;
+            border-bottom: 3px solid #d32f2f;
+            padding-bottom: 10px;
+        }
+        .diagnostic-section {
+            margin: 20px 0;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 8px;
+        }
+        .check-item {
+            padding: 15px;
+            margin: 10px 0;
+            background: white;
+            border-left: 4px solid #9e9e9e;
+            border-radius: 4px;
+        }
+        .check-item.pass {
+            border-left-color: #4caf50;
+        }
+        .check-item.fail {
+            border-left-color: #f44336;
+        }
+        .check-item.warning {
+            border-left-color: #ff9800;
+        }
+        button {
+            background: #1a73e8;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 6px;
+            font-size: 16px;
+            cursor: pointer;
+            margin: 5px;
+        }
+        button:hover {
+            background: #1557b0;
+        }
+        .error-box {
+            background: #ffebee;
+            border: 2px solid #f44336;
+            padding: 15px;
+            border-radius: 6px;
+            margin: 15px 0;
+            font-family: 'Courier New', monospace;
+            white-espace: pre-wrap;
+            overflow-x: auto;
+        }
+        .success-box {
+            background: #e8f5e9;
+            border: 2px solid #4caf50;
+            padding: 15px;
+            border-radius: 6px;
+            margin: 15px 0;
+        }
+        .warning-box {
+            background: #fff3e0;
+            border: 2px solid #ff9800;
+            padding: 15px;
+            border-radius: 6px;
+            margin: 15px 0;
+        }
+        code {
+            background: #263238;
+            color: #4caf50;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+        }
+        .instruction {
+            background: #e3f2fd;
+            border-left: 4px solid #2196f3;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔍 Chrome 扩展错误诊断工具</h1>
+
+        <div class="instruction">
+            <h3>📋 如何使用本工具:</h3>
+            <ol>
+                <li>打开 Chrome 浏览器访问: <code>chrome://extensions/</code></li>
+                <li>找到 "X-Batch Ops & Auto-Pilot" 扩展</li>
+                <li>根据下面的指引逐步检查</li>
+                <li>将发现的错误信息复制给开发者</li>
+            </ol>
+        </div>
+
+        <hr style="margin: 30px 0;">
+
+        <div class="diagnostic-section">
+            <h2>第1步: 检查扩展是否成功加载</h2>
+
+            <div class="check-item">
+                <h4>✅ 成功标志:</h4>
+                <ul>
+                    <li>扩展卡片显示名称: <strong>X-Batch Ops & Auto-Pilot</strong></li>
+                    <li>版本号: <strong>1.0.0</strong></li>
+                    <li>有蓝色的 <strong>"Service Worker"</strong> 链接</li>
+                    <li>扩展图标正常显示</li>
+                </ul>
+            </div>
+
+            <div class="check-item">
+                <h4>❌ 如果看到红色 "错误" 按钮:</h4>
+                <ol>
+                    <li>点击 <strong>"错误"</strong> 按钮</li>
+                    <li>会弹出错误详情窗口</li>
+                    <li><strong>复制所有错误文本</strong></li>
+                    <li>将错误信息提供给开发者</li>
+                </ol>
+            </div>
+        </div>
+
+        <hr style="margin: 30px 0;">
+
+        <div class="diagnostic-section">
+            <h2>第2步: 检查 Service Worker</h2>
+
+            <div class="instruction">
+                <h4>操作步骤:</h4>
+                <ol>
+                    <li>在扩展卡片上点击蓝色的 <strong>"Service Worker"</strong> 链接</li>
+                    <li>会打开一个 DevTools 窗口</li>
+                    <li>切换到 <strong>"Console"</strong> 标签</li>
+                    <li>查看是否有红色错误信息</li>
+                </ol>
+            </div>
+
+            <div class="error-box" style="display: none;" id="commonErrors"></div>
+
+            <h3>🔍 常见错误类型:</h3>
+
+            <div class="check-item warning">
+                <h4>错误1: importScripts 失败</h4>
+                <p><strong>错误信息示例:</strong></p>
+                <code>Failed to load resource: net::ERR_FILE_NOT_FOUND<br>
+                chrome-extension://xxx/src/core/SafetyController.js</code>
+                <p><strong>原因:</strong> 文件路径错误或文件不存在</p>
+                <p><strong>解决:</strong> 检查文件是否存在于正确位置</p>
+            </div>
+
+            <div class="check-item warning">
+                <h4>错误2: 语法错误</h4>
+                <p><strong>错误信息示例:</strong></p>
+                <code>Uncaught SyntaxError: Unexpected token</code>
+                <p><strong>原因:</strong> JavaScript 代码语法错误</p>
+                <p><strong>解决:</strong> 检查对应文件的语法</p>
+            </div>
+
+            <div class="check-item warning">
+                <h4>错误3: Chrome API 不存在</h4>
+                <p><strong>错误信息示例:</strong></p>
+                <code>Uncaught ReferenceError: chrome is not defined</code>
+                <p><strong>原因:</strong> 在错误的上下文中使用了 Chrome API</p>
+            </div>
+        </div>
+
+        <hr style="margin: 30px 0;">
+
+        <div class="diagnostic-section">
+            <h2>第3步: 检查 Content Script</h2>
+
+            <div class="instruction">
+                <h4>操作步骤:</h4>
+                <ol>
+                    <li>访问 <code>https://x.com</code> 或 <code>https://twitter.com</code></li>
+                    <li>按 <kbd>F12</kbd> 打开开发者工具</li>
+                    <li>切换到 <strong>"Console"</strong> 标签</li>
+                    <li>查看是否有错误信息</li>
+                    <li>应该看到: <code>X-Batch Ops: Content Script Loaded</code></li>
+                </ol>
+            </div>
+
+            <div class="check-item">
+                <h4>✅ 正常输出:</h4>
+                <code style="display: block; padding: 10px; margin: 10px 0;">
+                    X-Batch Ops: Content Script Loaded
+                </code>
+            </div>
+
+            <div class="check-item">
+                <h4>❌ 如果没有任何输出:</h4>
+                <ul>
+                    <li>Content Script 可能未注入</li>
+                    <li>检查 manifest.json 的 content_scripts 配置</li>
+                    <li>检查网页 URL 是否匹配</li>
+                </ul>
+            </div>
+        </div>
+
+        <hr style="margin: 30px 0;">
+
+        <div class="diagnostic-section">
+            <h2>第4步: 测试消息传递</h2>
+
+            <div class="instruction">
+                <h4>在 Service Worker Console 中执行:</h4>
+                <button onclick="copyCode('test1')">复制测试代码</button>
+                <pre id="test1" style="background: #263238; color: #4caf50; padding: 15px; border-radius: 6px; margin: 10px 0;">chrome.runtime.sendMessage({action: 'GET_STATUS'}, response => {
+    console.log('✅ 响应:', response);
+});</pre>
+                <p><strong>预期输出:</strong> <code>✅ 响应: {isRunning: false}</code></p>
+            </div>
+        </div>
+
+        <hr style="margin: 30px 0;">
+
+        <div class="diagnostic-section">
+            <h2>📊 错误报告模板</h2>
+
+            <div class="warning-box">
+                <h4>请复制以下模板,填写您发现的错误信息:</h4>
+                <textarea id="errorReport" style="width: 100%; height: 300px; font-family: monospace; padding: 10px; border: 1px solid #ccc; border-radius: 4px;">
+==========================================
+Chrome 扩展错误报告
+==========================================
+
+1. 扩展加载状态:
+   [ ] 成功加载,有蓝色 Service Worker 链接
+   [ ] 加载失败,有红色错误按钮
+   [ ] 其他: _______________
+
+2. 扩展管理页面的错误信息:
+   (如果有红色错误按钮,点击后显示的内容)
+
+
+
+3. Service Worker Console 的错误:
+   (点击 Service Worker 链接,查看 Console)
+
+
+
+4. Content Script 错误:
+   (访问 x.com,按 F12,查看 Console)
+
+
+
+5. 其他观察到的问题:
+
+
+
+==========================================
+                </textarea>
+                <br><br>
+                <button onclick="copyReport()">复制报告</button>
+            </div>
+        </div>
+
+        <hr style="margin: 30px 0;">
+
+        <div class="success-box">
+            <h3>✅ 如果所有检查都通过:</h3>
+            <p>恭喜!扩展已成功加载。您可以开始测试功能:</p>
+            <ol>
+                <li>测试配置页面 (右键扩展图标 → 选项)</li>
+                <li>测试启动/停止功能</li>
+                <li>检查统计数据更新</li>
+            </ol>
+        </div>
+    </div>
+
+    <script>
+        function copyCode(id) {
+            const code = document.getElementById(id).textContent;
+            navigator.clipboard.writeText(code).then(() => {
+                alert('代码已复制到剪贴板!');
+            });
+        }
+
+        function copyReport() {
+            const report = document.getElementById('errorReport').value;
+            navigator.clipboard.writeText(report).then(() => {
+                alert('报告已复制到剪贴板!\n请粘贴给开发者。');
+            });
+        }
+    </script>
+</body>
+</html>

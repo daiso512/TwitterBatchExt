@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>X-Batch Ops 配置</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      max-width: 800px;
+      margin: 40px auto;
+      padding: 20px;
+      background: #f9fafb;
+    }
+
+    .container {
+      background: white;
+      border-radius: 12px;
+      padding: 30px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    }
+
+    h1 {
+      font-size: 24px;
+      margin-bottom: 8px;
+      color: #111827;
+    }
+
+    .subtitle {
+      color: #6b7280;
+      margin-bottom: 30px;
+    }
+
+    .section {
+      margin-bottom: 30px;
+      padding-bottom: 30px;
+      border-bottom: 1px solid #e5e7eb;
+    }
+
+    .section:last-child {
+      border-bottom: none;
+    }
+
+    .section-title {
+      font-size: 18px;
+      font-weight: 600;
+      margin-bottom: 16px;
+      color: #374151;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    label {
+      display: block;
+      font-weight: 500;
+      margin-bottom: 8px;
+      color: #374151;
+    }
+
+    .help-text {
+      font-size: 13px;
+      color: #6b7280;
+      margin-top: 4px;
+    }
+
+    input[type="number"],
+    input[type="text"] {
+      width: 200px;
+      padding: 8px 12px;
+      border: 1px solid #d1d5db;
+      border-radius: 6px;
+      font-size: 14px;
+    }
+
+    input[type="number"]:focus,
+    input[type="text"]:focus {
+      outline: none;
+      border-color: #1d9bf0;
+      box-shadow: 0 0 0 3px rgba(29, 155, 240, 0.1);
+    }
+
+    textarea {
+      width: 100%;
+      min-height: 100px;
+      padding: 8px 12px;
+      border: 1px solid #d1d5db;
+      border-radius: 6px;
+      font-size: 14px;
+      resize: vertical;
+    }
+
+    textarea:focus {
+      outline: none;
+      border-color: #1d9bf0;
+      box-shadow: 0 0 0 3px rgba(29, 155, 240, 0.1);
+    }
+
+    .toggle-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .toggle {
+      position: relative;
+      width: 44px;
+      height: 24px;
+    }
+
+    .toggle input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .toggle-slider {
+      position: absolute;
+      cursor: pointer;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-color: #d1d5db;
+      transition: .3s;
+      border-radius: 34px;
+    }
+
+    .toggle-slider:before {
+      position: absolute;
+      content: "";
+      height: 18px;
+      width: 18px;
+      left: 3px;
+      bottom: 3px;
+      background-color: white;
+      transition: .3s;
+      border-radius: 50%;
+    }
+
+    input:checked+.toggle-slider {
+      background-color: #1d9bf0;
+    }
+
+    input:checked+.toggle-slider:before {
+      transform: translateX(20px);
+    }
+
+    .btn {
+      padding: 10px 20px;
+      border: none;
+      border-radius: 6px;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 14px;
+      transition: all 0.2s;
+    }
+
+    .btn-primary {
+      background: #1d9bf0;
+      color: white;
+    }
+
+    .btn-primary:hover {
+      background: #1a8cd8;
+    }
+
+    .btn-secondary {
+      background: #f3f4f6;
+      color: #374151;
+      margin-left: 10px;
+    }
+
+    .btn-secondary:hover {
+      background: #e5e7eb;
+    }
+
+    .btn-small {
+      padding: 6px 12px;
+      font-size: 12px;
+    }
+
+    .btn-danger {
+      background: #fee2e2;
+      color: #dc2626;
+    }
+
+    .btn-danger:hover {
+      background: #fecaca;
+    }
+
+    .save-status {
+      display: inline-block;
+      margin-left: 10px;
+      color: #10b981;
+      font-size: 14px;
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+
+    .save-status.show {
+      opacity: 1;
+    }
+
+    .warning-box {
+      background: #fef3c7;
+      border: 1px solid #fbbf24;
+      border-radius: 8px;
+      padding: 12px;
+      margin-bottom: 20px;
+    }
+
+    .warning-box strong {
+      color: #92400e;
+    }
+
+    .danger-box {
+      background: #fee2e2;
+      border: 1px solid #fca5a5;
+      border-radius: 8px;
+      padding: 12px;
+      margin-bottom: 20px;
+    }
+
+    .danger-box strong {
+      color: #dc2626;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 15px;
+      margin-top: 15px;
+    }
+
+    .stat-card {
+      background: #f9fafb;
+      padding: 15px;
+      border-radius: 8px;
+      border: 1px solid #e5e7eb;
+    }
+
+    .stat-label {
+      font-size: 12px;
+      color: #6b7280;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .stat-value {
+      font-size: 24px;
+      font-weight: 700;
+      color: #111827;
+      margin-top: 5px;
+    }
+
+    .whitelist-container {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .whitelist-input {
+      flex: 1;
+    }
+
+    .whitelist-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .whitelist-tag {
+      display: inline-flex;
+      align-items: center;
+      background: #e0f2fe;
+      color: #0369a1;
+      padding: 4px 10px;
+      border-radius: 16px;
+      font-size: 13px;
+    }
+
+    .whitelist-tag .remove-btn {
+      margin-left: 6px;
+      cursor: pointer;
+      color: #0369a1;
+      font-weight: bold;
+    }
+
+    .whitelist-tag .remove-btn:hover {
+      color: #dc2626;
+    }
+
+    .tabs {
+      display: flex;
+      border-bottom: 2px solid #e5e7eb;
+      margin-bottom: 20px;
+    }
+
+    .tab {
+      padding: 10px 20px;
+      cursor: pointer;
+      font-weight: 500;
+      color: #6b7280;
+      border-bottom: 2px solid transparent;
+      margin-bottom: -2px;
+      transition: all 0.2s;
+    }
+
+    .tab:hover {
+      color: #374151;
+    }
+
+    .tab.active {
+      color: #1d9bf0;
+      border-bottom-color: #1d9bf0;
+    }
+
+    .tab-content {
+      display: none;
+    }
+
+    .tab-content.active {
+      display: block;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <h1>X-Batch Ops 配置</h1>
+    <p class="subtitle">自定义批量操作的安全限制、延迟设置和关注管理</p>
+
+    <div class="tabs">
+      <div class="tab active" data-tab="general">基本设置</div>
+      <div class="tab" data-tab="follow">关注管理</div>
+      <div class="tab" data-tab="whitelist">白名单</div>
+    </div>
+
+    <!-- 基本设置 Tab -->
+    <div class="tab-content active" id="tab-general">
+      <div class="warning-box">
+        <strong>⚠️ 安全提醒：</strong> 过高的操作频率可能导致账号被限制或封禁。建议保持默认设置，除非您清楚了解风险。
+      </div>
+
+      <!-- 速率限制配置 -->
+      <div class="section">
+        <div class="section-title">速率限制</div>
+
+        <div class="form-group">
+          <label for="dailyLimit">每日操作限制</label>
+          <input type="number" id="dailyLimit" min="1" max="1000" value="400">
+          <div class="help-text">每天最多执行的操作次数（点赞+关注总和）</div>
+        </div>
+
+        <div class="form-group">
+          <label for="hourlyLimit">每小时操作限制</label>
+          <input type="number" id="hourlyLimit" min="1" max="100" value="45">
+          <div class="help-text">每小时最多执行的操作次数</div>
+        </div>
+      </div>
+
+      <!-- 延迟配置 -->
+      <div class="section">
+        <div class="section-title">操作延迟（毫秒）</div>
+
+        <div class="form-group">
+          <label for="minDelay">最小延迟</label>
+          <input type="number" id="minDelay" min="1000" max="30000" step="500" value="4000">
+          <div class="help-text">每次操作之间的最小等待时间（毫秒）</div>
+        </div>
+
+        <div class="form-group">
+          <label for="maxDelay">最大延迟</label>
+          <input type="number" id="maxDelay" min="1000" max="60000" step="500" value="9000">
+          <div class="help-text">每次操作之间的最大等待时间（毫秒）</div>
+        </div>
+      </div>
+
+      <!-- 当前统计 -->
+      <div class="section">
+        <div class="section-title">今日统计</div>
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-label">总操作数</div>
+            <div class="stat-value" id="statDailyCount">0</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">近1小时</div>
+            <div class="stat-value" id="statHourlyCount">0</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">关注数</div>
+            <div class="stat-value" id="statFollowed">0</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">取关数</div>
+            <div class="stat-value" id="statUnfollowed">0</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">连续错误</div>
+            <div class="stat-value" id="statErrors">0</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 关注管理 Tab -->
+    <div class="tab-content" id="tab-follow">
+      <!-- 关注设置 -->
+      <div class="section">
+        <div class="section-title">关注筛选条件</div>
+        <div class="help-text" style="margin-bottom: 16px;">设置自动关注用户的筛选条件，留空表示不限制</div>
+
+        <div class="form-group">
+          <label for="followMinFollowers">最小粉丝数</label>
+          <input type="number" id="followMinFollowers" min="0" value="0">
+          <div class="help-text">只关注粉丝数大于此值的用户</div>
+        </div>
+
+        <div class="form-group">
+          <label for="followMaxFollowers">最大粉丝数</label>
+          <input type="number" id="followMaxFollowers" min="0" value="">
+          <div class="help-text">只关注粉丝数小于此值的用户（留空表示不限）</div>
+        </div>
+
+        <div class="form-group">
+          <div class="toggle-group">
+            <label class="toggle">
+              <input type="checkbox" id="followMustBeVerified">
+              <span class="toggle-slider"></span>
+            </label>
+            <span>仅关注已认证用户</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 取关设置 -->
+      <div class="section">
+        <div class="section-title">取消关注设置</div>
+
+        <div class="danger-box">
+          <strong>⚠️ 注意：</strong> 取消关注功能可能会误取关重要用户。请务必在白名单中添加需要保护的用户。
+        </div>
+
+        <div class="form-group">
+          <div class="toggle-group">
+            <label class="toggle">
+              <input type="checkbox" id="unfollowEnabled">
+              <span class="toggle-slider"></span>
+            </label>
+            <span>启用取消关注功能</span>
+          </div>
+          <div class="help-text">关闭此选项将禁用所有取关操作</div>
+        </div>
+
+        <div class="form-group">
+          <div class="toggle-group">
+            <label class="toggle">
+              <input type="checkbox" id="unfollowSkipVerified" checked>
+              <span class="toggle-slider"></span>
+            </label>
+            <span>跳过已认证用户</span>
+          </div>
+          <div class="help-text">不会取关带有蓝V认证的用户</div>
+        </div>
+
+        <div class="form-group">
+          <div class="toggle-group">
+            <label class="toggle">
+              <input type="checkbox" id="unfollowSkipMutuals" checked>
+              <span class="toggle-slider"></span>
+            </label>
+            <span>跳过互相关注的用户</span>
+          </div>
+          <div class="help-text">不会取关回关了你的用户</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 白名单 Tab -->
+    <div class="tab-content" id="tab-whitelist">
+      <div class="section">
+        <div class="section-title">白名单管理</div>
+        <div class="help-text" style="margin-bottom: 16px;">添加到白名单的用户将永远不会被取消关注</div>
+
+        <div class="whitelist-container">
+          <input type="text" id="whitelistInput" class="whitelist-input" placeholder="输入用户名（不含@）">
+          <button id="addWhitelistBtn" class="btn btn-primary btn-small">添加</button>
+        </div>
+
+        <div class="whitelist-tags" id="whitelistTags">
+          <!-- Tags will be dynamically added here -->
+        </div>
+
+        <div style="margin-top: 20px;">
+          <button id="exportWhitelistBtn" class="btn btn-secondary btn-small">导出白名单</button>
+          <button id="importWhitelistBtn" class="btn btn-secondary btn-small">导入白名单</button>
+          <input type="file" id="importFileInput" accept=".txt,.csv" style="display: none;">
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">白名单统计</div>
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-label">白名单用户数</div>
+            <div class="stat-value" id="whitelistCount">0</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 按钮区域 -->
+    <div style="margin-top: 30px;">
+      <button id="saveBtn" class="btn btn-primary">保存设置</button>
+      <button id="resetBtn" class="btn btn-secondary">恢复默认</button>
+      <span class="save-status" id="saveStatus">✓ 已保存</span>
+    </div>
+  </div>
+
+  <script src="options.js"></script>
+</body>
+
+</html>

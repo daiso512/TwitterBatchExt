@@ -1,0 +1,10 @@
+{
+  "extName": {
+    "message": "X-Batch Ops & Auto-Pilot",
+    "description": "Extension name"
+  },
+  "extDescription": {
+    "message": "Professional Twitter/X batch operations tool with safety limits and autopilot.",
+    "description": "Extension description"
+  }
+}

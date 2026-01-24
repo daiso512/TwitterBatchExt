@@ -1,0 +1,56 @@
+{
+    "manifest_version": 3,
+    "name": "X-Batch Ops & Auto-Pilot",
+    "version": "1.0.0",
+    "description": "Professional Twitter/X batch operations tool with safety limits and autopilot.",
+    "default_locale": "en",
+    "permissions": [
+        "storage",
+        "scripting",
+        "activeTab",
+        "alarms"
+    ],
+    "host_permissions": [
+        "https://*.twitter.com/*",
+        "https://*.x.com/*"
+    ],
+    "background": {
+        "service_worker": "src/background/service_worker.js",
+        "type": "module"
+    },
+    "action": {
+        "default_popup": "src/popup/index.html",
+        "default_title": "X-Batch Ops"
+    },
+    "options_ui": {
+        "page": "src/options/index.html",
+        "open_in_tab": true
+    },
+    "content_scripts": [
+        {
+            "matches": [
+                "https://*.twitter.com/*",
+                "https://*.x.com/*"
+            ],
+            "js": [
+                "src/core/MessageProtocol.js",
+                "src/core/SafetyController.js",
+                "src/core/Whitelist.js",
+                "src/core/UserFilter.js",
+                "src/core/FollowManager.js",
+                "src/content/executor.js",
+                "src/content/dom_scanner.js",
+                "src/content/main.js"
+            ],
+            "run_at": "document_end"
+        }
+    ],
+    "content_security_policy": {
+        "extension_pages": "script-src 'self'; object-src 'self'"
+    },
+    "icons": {
+        "16": "icons/icon16.png",
+        "48": "icons/icon48.png",
+        "128": "icons/icon128.png"
+    }
+}

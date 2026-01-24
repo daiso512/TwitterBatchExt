@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chrome 扩展加载指南</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .container {
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #1a73e8;
+            border-bottom: 3px solid #1a73e8;
+            padding-bottom: 10px;
+        }
+        .step {
+            margin: 30px 0;
+            padding: 20px;
+            background: #f8f9fa;
+            border-left: 4px solid #1a73e8;
+            border-radius: 4px;
+        }
+        .step-number {
+            display: inline-block;
+            width: 30px;
+            height: 30px;
+            background: #1a73e8;
+            color: white;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 30px;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+        .path-box {
+            background: #263238;
+            color: #4caf50;
+            padding: 15px;
+            border-radius: 6px;
+            font-family: 'Courier New', monospace;
+            font-size: 16px;
+            margin: 15px 0;
+            position: relative;
+        }
+        .copy-btn {
+            position: absolute;
+            right: 10px;
+            top: 10px;
+            background: #4caf50;
+            color: white;
+            border: none;
+            padding: 5px 15px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 12px;
+        }
+        .copy-btn:hover {
+            background: #45a049;
+        }
+        .warning {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 4px;
+        }
+        .success {
+            background: #d4edda;
+            border-left: 4px solid #28a745;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 4px;
+        }
+        .error {
+            background: #f8d7da;
+            border-left: 4px solid #dc3545;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 4px;
+        }
+        .file-tree {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 6px;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+        .highlight {
+            background: yellow;
+            font-weight: bold;
+        }
+        code {
+            background: #e9ecef;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+        }
+        img {
+            max-width: 100%;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            margin: 15px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🚀 Chrome 扩展正确加载指南</h1>
+
+        <div class="error">
+            <h3>❌ 当前错误</h3>
+            <p><strong>文件:</strong> D:\VSCODE\xflower</p>
+            <p><strong>错误:</strong> 清单文件缺失或不可读取</p>
+            <p><strong>原因:</strong> 选择了错误的文件夹!</p>
+        </div>
+
+        <div class="success">
+            <h3>✅ 正确路径</h3>
+            <div class="path-box">
+                D:\VSCODE\xflower\TwitterBatchExt
+                <button class="copy-btn" onclick="copyPath()">复制路径</button>
+            </div>
+        </div>
+
+        <hr style="margin: 40px 0;">
+
+        <h2>📋 详细加载步骤</h2>
+
+        <div class="step">
+            <h3><span class="step-number">1</span>打开扩展管理页面</h3>
+            <p>在 Chrome 浏览器地址栏输入:</p>
+            <div class="path-box">
+                chrome://extensions/
+                <button class="copy-btn" onclick="copyText('chrome://extensions/')">复制</button>
+            </div>
+            <p>按 <kbd>Enter</kbd> 访问</p>
+        </div>
+
+        <div class="step">
+            <h3><span class="step-number">2</span>启用开发者模式</h3>
+            <p>1. 查看页面右上角</p>
+            <p>2. 找到 <strong>"开发者模式"</strong> 开关</p>
+            <p>3. 确保开关是 <span style="color: #1a73e8; font-weight: bold;">蓝色/开启</span> 状态</p>
+            <div class="warning">
+                ⚠️ 如果开关是灰色,点击它切换为蓝色
+            </div>
+        </div>
+
+        <div class="step">
+            <h3><span class="step-number">3</span>移除错误的扩展 (如果存在)</h3>
+            <p>1. 查找标记为 <span style="color: red;">"错误"</span> 的扩展卡片</p>
+            <p>2. 点击卡片上的 <strong>"移除"</strong> 按钮</p>
+            <p>3. 确认删除</p>
+        </div>
+
+        <div class="step">
+            <h3><span class="step-number">4</span>加载正确的扩展</h3>
+            <p>1. 点击左上角 <strong>"加载已解压的扩展程序"</strong> 按钮</p>
+            <p>2. 在文件选择对话框中:</p>
+            <ul>
+                <li>点击地址栏</li>
+                <li>粘贴路径 (Ctrl+V):</li>
+            </ul>
+            <div class="path-box">
+                D:\VSCODE\xflower\TwitterBatchExt
+                <button class="copy-btn" onclick="copyPath()">复制路径</button>
+            </div>
+            <ul>
+                <li>按 <kbd>Enter</kbd></li>
+                <li>点击 <strong>"选择文件夹"</strong> 按钮</li>
+            </ul>
+        </div>
+
+        <div class="step">
+            <h3><span class="step-number">5</span>验证加载成功</h3>
+            <div class="success">
+                <p><strong>✅ 成功标志:</strong></p>
+                <ul>
+                    <li>扩展卡片显示名称: <strong>X-Batch Ops & Auto-Pilot</strong></li>
+                    <li>版本号: <strong>1.0.0</strong></li>
+                    <li>没有红色错误提示</li>
+                    <li>可以看到蓝色的 <strong>"Service Worker"</strong> 链接</li>
+                    <li>扩展图标正常显示</li>
+                </ul>
+            </div>
+        </div>
+
+        <hr style="margin: 40px 0;">
+
+        <h2>🔍 如何确认选对了文件夹?</h2>
+
+        <p>在文件选择对话框中,正确的文件夹应该包含以下文件:</p>
+
+        <div class="file-tree">
+📂 TwitterBatchExt/
+├── <span class="highlight">manifest.json</span>          👈 必须能看到这个文件!
+├── 📂 icons/
+│   ├── icon16.png
+│   ├── icon48.png
+│   └── icon128.png
+├── 📂 src/
+│   ├── 📂 background/
+│   │   └── service_worker.js
+│   ├── 📂 content/
+│   │   ├── dom_scanner.js
+│   │   ├── executor.js
+│   │   └── main.js
+│   ├── 📂 core/
+│   │   ├── SafetyController.js
+│   │   └── StorageManager.js
+│   ├── 📂 options/
+│   │   ├── index.html
+│   │   └── options.js
+│   └── 📂 popup/
+│       ├── index.html
+│       └── popup.js
+└── 📂 _locales/
+    └── 📂 en/
+        └── messages.json
+        </div>
+
+        <div class="warning">
+            <strong>⚠️ 重要提醒:</strong>
+            <ul>
+                <li>必须选择 <code>TwitterBatchExt</code> 文件夹</li>
+                <li>不是 <code>xflower</code> 文件夹</li>
+                <li>文件夹内必须直接包含 <code>manifest.json</code></li>
+            </ul>
+        </div>
+
+        <hr style="margin: 40px 0;">
+
+        <h2>🎯 常见错误对比</h2>
+
+        <table style="width: 100%; border-collapse: collapse; margin: 20px 0;">
+            <tr style="background: #f8f9fa;">
+                <th style="padding: 10px; border: 1px solid #ddd;">❌ 错误路径</th>
+                <th style="padding: 10px; border: 1px solid #ddd;">✅ 正确路径</th>
+            </tr>
+            <tr>
+                <td style="padding: 10px; border: 1px solid #ddd; color: red;">
+                    <code>D:\VSCODE\xflower</code>
+                </td>
+                <td style="padding: 10px; border: 1px solid #ddd; color: green;">
+                    <code>D:\VSCODE\xflower\TwitterBatchExt</code>
+                </td>
+            </tr>
+            <tr>
+                <td style="padding: 10px; border: 1px solid #ddd; color: red;">
+                    <code>D:\VSCODE\xflower\TwitterBatchExt\src</code>
+                </td>
+                <td style="padding: 10px; border: 1px solid #ddd; color: green;">
+                    <code>D:\VSCODE\xflower\TwitterBatchExt</code>
+                </td>
+            </tr>
+        </table>
+
+        <hr style="margin: 40px 0;">
+
+        <h2>✅ 加载成功后的下一步</h2>
+
+        <div class="step">
+            <h3>1️⃣ 测试配置页面</h3>
+            <p>右键扩展图标 → 点击 "选项"</p>
+            <p><strong>预期:</strong> 新标签页打开配置页面</p>
+        </div>
+
+        <div class="step">
+            <h3>2️⃣ 测试停止功能</h3>
+            <p>1. 访问 https://x.com</p>
+            <p>2. 按 F12 打开开发者工具</p>
+            <p>3. 点击扩展图标 → "Start Autopilot"</p>
+            <p>4. 观察 Console 输出</p>
+            <p>5. 点击 "Stop Autopilot"</p>
+            <p><strong>预期:</strong> 立即停止,Console 显示 "Batch operation stopped"</p>
+        </div>
+
+        <hr style="margin: 40px 0;">
+
+        <div class="success">
+            <h3>🎉 全部完成!</h3>
+            <p>如果扩展成功加载且所有测试通过,说明修复已经完成!</p>
+            <p>如果仍有问题,请查看浏览器 Console 的错误信息。</p>
+        </div>
+    </div>
+
+    <script>
+        function copyPath() {
+            const path = 'D:\\VSCODE\\xflower\\TwitterBatchExt';
+            navigator.clipboard.writeText(path).then(() => {
+                alert('路径已复制到剪贴板!\n' + path);
+            });
+        }
+
+        function copyText(text) {
+            navigator.clipboard.writeText(text).then(() => {
+                alert('已复制: ' + text);
+            });
+        }
+    </script>
+</body>
+</html>
