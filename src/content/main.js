@@ -6,7 +6,7 @@ console.log('X-Batch Ops: Content Script Loaded');
 let batchRunning = false;
 let batchStats = { liked: 0, followed: 0, unfollowed: 0, errors: 0 };
 let followManager = null;
-let operationMode = 'AUTO'; // AUTO, FOLLOW_ONLY, UNFOLLOW_ONLY, SMART
+let operationMode = 'AUTO'; // AUTO, FOLLOW_ONLY, UNFOLLOW_ONLY
 
 // Message type constants (matching MessageProtocol.js)
 const MSG_TYPES = {
@@ -301,7 +301,7 @@ async function startBatchOperation() {
             let actionTaken = false;
 
             // 2. Execute actions based on current mode
-            if (operationMode === 'AUTO' || operationMode === 'FOLLOW_ONLY' || operationMode === 'SMART') {
+            if (operationMode === 'AUTO' || operationMode === 'FOLLOW_ONLY') {
                 // Like operations (only in AUTO mode)
                 if (operationMode === 'AUTO') {
                     const likeCandidates = window.domScanner.findLikeCandidates();
@@ -356,7 +356,7 @@ async function startBatchOperation() {
             }
 
             // Unfollow operations
-            if (!actionTaken && (operationMode === 'UNFOLLOW_ONLY' || operationMode === 'SMART')) {
+            if (!actionTaken && operationMode === 'UNFOLLOW_ONLY') {
                 const unfollowCandidates = window.domScanner.findUnfollowCandidates();
                 console.log(`Found ${unfollowCandidates.length} unfollow candidates`);
 

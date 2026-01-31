@@ -45,8 +45,7 @@ export const MessageTypes = {
 export const OperationModes = {
     AUTO: 'AUTO',               // Auto: Like + Follow
     FOLLOW_ONLY: 'FOLLOW_ONLY', // Only follow
-    UNFOLLOW_ONLY: 'UNFOLLOW_ONLY', // Only unfollow
-    SMART: 'SMART'              // Smart: Follow + Unfollow based on rules
+    UNFOLLOW_ONLY: 'UNFOLLOW_ONLY' // Only unfollow based on rules
 };
 
 /**

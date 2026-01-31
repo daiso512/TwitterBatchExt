@@ -10,8 +10,7 @@ class FollowManager {
     static MODES = {
         AUTO: 'AUTO',               // Auto mode: Like + Follow (no unfollow)
         FOLLOW_ONLY: 'FOLLOW_ONLY', // Only follow new users
-        UNFOLLOW_ONLY: 'UNFOLLOW_ONLY', // Only unfollow users
-        SMART: 'SMART'              // Smart mode: Follow + Unfollow based on rules
+        UNFOLLOW_ONLY: 'UNFOLLOW_ONLY' // Only unfollow users based on rules
     };
 
     /**
@@ -76,8 +75,7 @@ class FollowManager {
     canFollow() {
         return [
             FollowManager.MODES.AUTO,
-            FollowManager.MODES.FOLLOW_ONLY,
-            FollowManager.MODES.SMART
+            FollowManager.MODES.FOLLOW_ONLY
         ].includes(this.mode);
     }
 
@@ -86,10 +84,7 @@ class FollowManager {
      * @returns {boolean}
      */
     canUnfollow() {
-        return [
-            FollowManager.MODES.UNFOLLOW_ONLY,
-            FollowManager.MODES.SMART
-        ].includes(this.mode);
+        return this.mode === FollowManager.MODES.UNFOLLOW_ONLY;
     }
 
     /**

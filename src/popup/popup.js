@@ -13,8 +13,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     const MODE_HINTS = {
         'AUTO': '自动点赞和关注推荐用户',
         'FOLLOW_ONLY': '只关注用户，不点赞',
-        'UNFOLLOW_ONLY': '取消关注（需在关注列表页）',
-        'SMART': '根据规则自动关注和取关'
+        'UNFOLLOW_ONLY': '根据规则取消关注（需在关注列表页）'
     };
 
     // Check initial state
